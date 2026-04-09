@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maria Iqbal | Data Science & Creative Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Zen+Maru+Gothic:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #fde8e8;
+            --pink-medium: #f8c8c8;
+            --pink-accent: #e8a0a0;
+            --brown-light: #f5e6d3;
+            --brown-medium: #d4b896;
+            --brown-accent: #b8956e;
+            --cream: #fef9f3;
+            --text-dark: #5c4a3d;
+            --text-light: #8b7355;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', 'Zen Maru Gothic', sans-serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pink-light) 50%, var(--brown-light) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic floating elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sakura {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .cloud {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float-cloud linear infinite;
+        }
+
+        @keyframes float-cloud {
+            0% {
+                transform: translateX(-100px);
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px));
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header/Hero section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(232, 160, 160, 0.3);
+            box-shadow: 0 10px 40px rgba(184, 149, 110, 0.15);
+        }
+
+        .profile-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--pink-medium);
+            box-shadow: 0 8px 30px rgba(232, 160, 160, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .decorative-flower {
+            position: absolute;
+            font-size: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .flower-1 { top: -10px; right: -10px; animation-delay: 0s; }
+        .flower-2 { bottom: 10px; left: -15px; animation-delay: 0.5s; }
+        .flower-3 { top: 50%; right: -20px; animation-delay: 1s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero h1::after {
+            content: ' ✿';
+            color: var(--pink-accent);
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: var(--brown-accent);
+            text-decoration: none;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--pink-light), var(--brown-light));
+            border-radius: 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(184, 149, 110, 0.3);
+            border-color: var(--pink-accent);
+        }
+
+        /* Section styling */
+        .section {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(232, 160, 160, 0.2);
+            box-shadow: 0 8px 30px rgba(184, 149, 110, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-title {
+            font-family: 'Zen Maru Gothic', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '❀';
+            color: var(--pink-accent);
+            font-size: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--pink-medium), transparent);
+            border-radius: 2px;
+        }
+
+        /* About section */
+        .about-text {
+            line-height: 1.9;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* Education */
+        .education-item {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--cream) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            border-left: 4px solid var(--pink-accent);
+        }
+
+        .education-item h3 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .education-item .degree {
+            color: var(--brown-accent);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .education-item .coursework {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--brown-light) 100%);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(184, 149, 110, 0.2);
+        }
+
+        .skill-category h4 {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid var(--pink-medium);
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: var(--pink-light);
+            transform: scale(1.05);
+        }
+
+        /* Experience */
+        .experience-item {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--pink-light) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(232, 160, 160, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before {
+            content: '✿';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .experience-item h3 {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .experience-item .company {
+            color: var(--brown-accent);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .experience-item .date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 5px 12px;
+            border-radius: 10px;
+        }
+
+        .experience-item .tech-stack {
+            color: var(--pink-accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .experience-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-item li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .experience-item li::before {
+            content: '♡';
+            position: absolute;
+            left: 0;
+            color: var(--pink-accent);
+        }
+
+        /* Projects */
+        .project-item {
+            background: linear-gradient(135deg, var(--brown-light) 0%, var(--cream) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(184, 149, 110, 0.2);
+        }
+
+        .project-item h3 {
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-item .tech-stack {
+            color: var(--brown-accent);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .project-item ul {
+            list-style: none;
+        }
+
+        .project-item li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .project-item li::before {
+            content: '✧';
+            position: absolute;
+            left: 0;
+            color: var(--brown-accent);
+        }
+
+        /* Leadership */
+        .leadership-item {
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--brown-light) 100%);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(232, 160, 160, 0.2);
+        }
+
+        .leadership-item h3 {
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .leadership-item .role {
+            color: var(--pink-accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .leadership-item ul {
+            list-style: none;
+        }
+
+        .leadership-item li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .leadership-item li::before {
+            content: '♥';
+            position: absolute;
+            left: 0;
+            color: var(--pink-accent);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .footer-decoration {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            letter-spacing: 10px;
+        }
+
+        /* Kawaii decorative elements */
+        .kawaii-divider {
+            text-align: center;
+            font-size: 1.5rem;
+            margin: 30px 0;
+            letter-spacing: 15px;
+            opacity: 0.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .profile-img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+
+        /* Sparkle animation */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkle-fade 1s ease-out forwards;
+            z-index: 1000;
+        }
+
+        @keyframes sparkle-fade {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0.5) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dynamic floating background elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="profile-img-container">
+                <img src="assets/headshot.png" alt="Maria Iqbal" class="profile-img">
+                <span class="decorative-flower flower-1">🌸</span>
+                <span class="decorative-flower flower-2">✿</span>
+                <span class="decorative-flower flower-3">❀</span>
+            </div>
+            <h1>Maria Iqbal</h1>
+            <p class="subtitle">Data Science ✧ Creative Tech ✧ Community Builder</p>
+            <div class="contact-links">
+                <a href="mailto:mariaiqbal14@gmail.com">✉ Email</a>
+                <a href="https://linkedin.com/in/mariaiqbal-" target="_blank">LinkedIn</a>
+                <a href="tel:7323577730">☎ (732) 357-7730</a>
+            </div>
+        </header>
+
+        <!-- About Section -->
+        <section class="section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-text">
+                <p>Hi 👋 My name is Maria and I'm someone who cares deeply about life long learning, innovation, growth, and community. After exploring different paths in computer science, I've found working with data to be the most engaging part of my degree. That discovery led me to pivot from software engineering into data science, where I found myself drawn to understanding what factors influence the past, how trends shape the future, and how statistical reasoning can meaningfully improve decision making.</p>
+                <p>Community has shaped a lot of who I am today. From Kode With Klossy to Douglass Residential College to Rutgers MTC, I've seen how support and representation can change someone's path, and I'm committed to creating more spaces where women in STEM feel seen and empowered.</p>
+                <p>I'm also a creative at heart. UI/UX and product design lets me think from the perspective of others, understand their challenges, and build solutions that feel thoughtful and intuitive.</p>
+            </div>
+        </section>
+
+        <div class="kawaii-divider">✿ ❀ ✿ ❀ ✿</div>
+
+        <!-- Education Section -->
+        <section class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="education-item">
+                <h3>Rutgers University</h3>
+                <p class="degree">B.S. in Computer Science, Minor in Business Administration</p>
+                <p class="date" style="color: var(--text-light); margin-bottom: 10px;">September 2022 - May 2026</p>
+                <p class="coursework"><strong>Relevant Coursework:</strong> Principles of Information and Data Management, Introduction to Artificial Intelligence, Intro to Data Science, Machine Learning Principles</p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>💻 Languages</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Swift</span>
+                        <span class="skill-tag">C</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>📚 Frameworks</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Numpy</span>
+                        <span class="skill-tag">Scikit-Learn</span>
+                        <span class="skill-tag">PyMC</span>
+                        <span class="skill-tag">Matplotlib</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">LangChain</span>
+                        <span class="skill-tag">OpenAI API</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4>🛠 Tools</h4>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Jupyter</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Excel</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Vercel</span>
+                        <span class="skill-tag">Cursor</span>
+                        <span class="skill-tag">Figma</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="kawaii-divider">🌸 ✧ 🌸 ✧ 🌸</div>
+
+        <!-- Experience Section -->
+        <section class="section">
+            <h2 class="section-title">Experience</h2>
+            
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <p class="company">Visionet Systems</p>
+                        <h3>Data Science Intern</h3>
+                    </div>
+                    <span class="date">Oct 2025 – Nov 2025</span>
+                </div>
+                <p class="tech-stack">Python • Pandas • Numpy • Scikit-Learn • PyMC • Matplotlib • Jupyter</p>
+                <ul>
+                    <li>Boosted sales forecasting accuracy by 30% on a Walmart dataset by feature/model evaluation and fine-tuning</li>
+                    <li>Analyzed pricing insights for Mattress Firm by developing a PyMC Bayesian price elasticity model in Python</li>
+                    <li>Cleaned 20k+ client sales records, designed hierarchical priors across product categories, and quantified customer sensitivity to price changes</li>
+                    <li>Translated complex statistical outputs into clear, actionable business recommendations for stakeholders</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <p class="company">Horizon Blue Cross Blue Shield of New Jersey</p>
+                        <h3>Software Engineering Intern</h3>
+                    </div>
+                    <span class="date">Jun 2024 – Aug 2025</span>
+                </div>
+                <p class="tech-stack">Python • HTML • CSS • JavaScript • Kafka • ElasticSearch • Pytest</p>
+                <ul>
+                    <li>Developed a metrics reporting dashboard processing 450k+ daily performance records from Jira and Bitbucket</li>
+                    <li>Authored 200+ unit tests for performance reporting pipelines, reducing data mapping errors by 75%</li>
+                    <li>Engineered an internal tool providing centralized documentation, logging validation, and metrics dashboards</li>
+                    <li>Led a team of interns to propose an AI-driven solution improving sales department productivity</li>
+                </ul>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div>
+                        <p class="company">Kode With Klossy</p>
+                        <h3>AI/ML Scholar</h3>
+                    </div>
+                    <span class="date">Jul 2022 – Aug 2022</span>
+                </div>
+                <p class="tech-stack">Swift • Create ML • Core ML</p>
+                <ul>
+                    <li>Built an iOS image classification app to recommend sustainable brands to users</li>
+                    <li>Trained model on 1000+ test images of clothing tags to recognize and rate brand ethics (1-5 scale)</li>
+                    <li>Presented project outcomes to 200+ people at Apple's NYC flagship location</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section">
+            <h2 class="section-title">Projects</h2>
+            <div class="project-item">
+                <h3>🎯 Sentiment Analysis Model</h3>
+                <p class="tech-stack">Python • X API • Pandas • Numpy • Scikit-Learn</p>
+                <ul>
+                    <li>Attained 70% accuracy training Naive Bayes, SVM, and Logistic Regression models to classify tweet sentiment</li>
+                    <li>Extracted 2000+ tweets about Starbucks and Twitter from the X API</li>
+                    <li>Preprocessed and tokenized text for feature extraction after filtering duplicates, retweets, and non-English entries</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="kawaii-divider">♡ ✿ ♡ ✿ ♡</div>
+
+        <!-- Leadership Section -->
+        <section class="section">
+            <h2 class="section-title">Leadership</h2>
+            <div class="leadership-item">
+                <h3>Rutgers Tech Collaborative</h3>
+                <p class="role">Education Head • Jul 2025 – Present</p>
+                <ul>
+                    <li>Led a "Vibe-Coding" workshop and a 100+ attendee career prep seminar, teaching students how to break into tech</li>
+                    <li>Empowering tech students with a focus on increasing women's participation and leadership in STEM communities</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-decoration">🌸 ✿ ❀ ✿ 🌸</div>
+            <p>Made with ♡ by Maria Iqbal</p>
+            <p style="margin-top: 10px; opacity: 0.7;">ありがとうございます ✧</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating sakura petals and clouds
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const sakuraSymbols = ['🌸', '✿', '❀', '🎀', '♡'];
+            
+            // Create sakura petals
+            for (let i = 0; i < 20; i++) {
+                const sakura = document.createElement('div');
+                sakura.className = 'sakura';
+                sakura.textContent = sakuraSymbols[Math.floor(Math.random() * sakuraSymbols.length)];
+                sakura.style.left = Math.random() * 100 + '%';
+                sakura.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                sakura.style.animationDelay = Math.random() * 15 + 's';
+                sakura.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(sakura);
+            }
+
+            // Create clouds
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                cloud.textContent = '☁';
+                cloud.style.top = (Math.random() * 30 + 5) + '%';
+                cloud.style.animationDuration = (Math.random() * 40 + 60) + 's';
+                cloud.style.animationDelay = Math.random() * 20 + 's';
+                cloud.style.fontSize = (Math.random() * 30 + 30) + 'px';
+                container.appendChild(cloud);
+            }
+        }
+
+        // Sparkle effect on click
+        function createSparkle(e) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = ['✧', '✦', '⋆', '✿'][Math.floor(Math.random() * 4)];
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.color = ['#f8c8c8', '#d4b896', '#e8a0a0', '#b8956e'][Math.floor(Math.random() * 4)];
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', createFloatingElements);
+        document.addEventListener('click', createSparkle);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
